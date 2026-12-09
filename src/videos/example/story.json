@@ -1,0 +1,98 @@
+{
+ "meta": {
+  "id": "bridge",
+  "title": "The Bridge That Fell for a Song",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "target_sec": 67
+ },
+ "facts": [
+  {
+   "text": "74 men of the 60th Rifle Corps marched across Broughton Suspension Bridge on 12 April 1831; a bolt snapped.",
+   "source": "Wikipedia, Broughton Suspension Bridge"
+  }
+ ],
+ "characters": [
+  {
+   "id": "sgt",
+   "name": "Sergeant",
+   "role": "leads the march",
+   "look": "red coat, tall hat, bean head"
+  }
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "light": "day",
+   "crowd": "march",
+   "place": "bridge deck",
+   "a": 0,
+   "b": 130,
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narrator",
+     "text": "Seventy-four soldiers knocked down an iron bridge just by walking across it."
+    }
+   ],
+   "events": [
+    {
+     "f": 12,
+     "sfx": "boots",
+     "n": 4,
+     "note": "first footfalls"
+    },
+    {
+     "f": 100,
+     "sfx": "whoosh"
+    }
+   ],
+   "camera_hint": "close-up, push in",
+   "cast": [
+    "sgt"
+   ]
+  },
+  {
+   "id": 2,
+   "light": "day",
+   "crowd": "march",
+   "place": "town",
+   "a": 130,
+   "b": 283,
+   "lines": [
+    {
+     "id": "l2",
+     "speaker": "narrator",
+     "text": "It's 1831, and the brand new bridge over the river is the pride of the whole town."
+    }
+   ],
+   "events": [],
+   "ambience": "town",
+   "cast": [
+    "sgt"
+   ]
+  }
+ ],
+ "audio": {
+  "voice": {
+   "engine": "your-tts",
+   "voice_id": "steady-01"
+  },
+  "seed": 7,
+  "auto_whoosh": true,
+  "music": [
+   {
+    "scenes": [
+     1,
+     2
+    ],
+    "preset": "march",
+    "key": "Bb",
+    "bpm": 120,
+    "level_lu": -10,
+    "section": "opening march"
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "cartoon-2d-short",
+  "version": "3.1.0",
+  "description": "Four-level pipeline for 55-70 s vertical cartoon story shorts in flat 2D (React/SVG + Remotion, no 3D), stick-kid art style: story, 2D scene, audio, render + QA.",
+  "license": "MIT"
+}
