@@ -14,6 +14,13 @@ Vertical 55-70 s cartoon story shorts for YouTube Shorts, now **flat 2D**: React
 ## The 2D scene (stick-kid style)
 `python tools/init_2d.py <project> <name>` copies `templates/scene2d/` (6 small files) and registers the composition. From `story.json` alone it draws stick-kid characters (big round heads, eyebrows and moods, one-piece shirts whose sleeves follow the arms, smooth arm raises, lip sync from `voice/words.json`), indoor and outdoor places picked from the `place` text (bedroom, living room, dining, office, street shop, park, river, field), day or golden light, a slow camera from `camera_hint`, and 6-frame crossfades. Character drawings come from the `look` keywords (kid, cap, ponytail, glasses, "yellow striped T-shirt"...) or an explicit `style`. Optional `scene.stage` adds per-actor moods, positions, arm raises, shakes and props timed to SFX frames. See `skills/short-scene/SKILL.md`.
 
+## What changed in v3.2 (lively scenes)
+- Characters act on their own: breathing, weight shift, natural blinks, eyes and lean follow whoever talks, listener nods, head tilts and brow lifts while talking, a "take" on mood changes, hops.
+- Gestures picked from the dialogue (wave, point, open arms, shrug, talking hand) plus `stage.actors[].gestures` / `hop_at` and per-line `mood` / `gesture`.
+- New moods: surprised, excited, worried, laugh; small ink mood marks (anger puffs, sweat, tear, sparkle).
+- Speech bubbles (`Bubble.tsx`) above on-screen speakers, words revealed with the voice, laid out so they never cover heads, tall props or each other; burst bubbles for shouts. `"bubbles": false` turns them off.
+- `src/videos/demo` (`DemoShort`): a 3-scene dialogue showing all of it. Same art style, palette and character drawings as before.
+
 ## What changed in v3.1
 - Scene template redrawn in the stick-kid style (replaces the bean characters); new `Props.tsx`, indoor places, moods, `stage` staging, `style.base` look inheritance, lip sync from word times.
 - Render: `--scale 1.3333333333333333` (exact 4/3; `1.3333` fails in Remotion).

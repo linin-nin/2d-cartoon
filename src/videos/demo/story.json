@@ -1,0 +1,35 @@
+{
+ "meta": { "id": "demo", "title": "The Last Ice Cream", "fps": 30, "width": 1080, "height": 1920, "target_sec": 24 },
+ "facts": [{ "text": "Demo story for the lively staging (gestures, moods, speech bubbles).", "source": "plugin demo" }],
+ "characters": [
+  { "id": "mia", "name": "Mia", "role": "older sister", "look": "ponytail, pink T-shirt" },
+  { "id": "leo", "name": "Leo", "role": "little brother", "look": "kid, red cap, yellow striped T-shirt" },
+  { "id": "sam", "name": "Sam", "role": "ice cream seller", "look": "moustache, white apron, bald" }
+ ],
+ "scenes": [
+  { "id": 1, "light": "day", "place": "park", "cast": ["mia", "leo"], "camera_hint": "push in",
+    "stage": { "actors": [ { "id": "mia", "mood": "happy" }, { "id": "leo", "moods": [[0, "neutral"], [96, "excited"]] } ] },
+    "lines": [
+      { "speaker": "mia", "text": "Hey Leo! Guess what I found in my pocket?" },
+      { "speaker": "leo", "text": "Is it candy?", "mood": "surprised" },
+      { "speaker": "mia", "text": "Better. Look, five whole dollars!", "mood": "excited" },
+      { "speaker": "leo", "text": "Ice cream! Let's go!", "mood": "excited" }
+    ] },
+  { "id": 2, "light": "day", "place": "park cart", "cast": ["sam", "mia", "leo"],
+    "stage": { "props": [{ "name": "cart", "label": "$2.50" }],
+      "actors": [ { "id": "sam", "x": 330, "mood": "happy" }, { "id": "mia", "x": 640, "mood": "happy" }, { "id": "leo", "x": 900, "mood": "excited" } ] },
+    "lines": [
+      { "speaker": "sam", "text": "Hello, you two! What can I get you?" },
+      { "speaker": "mia", "text": "Two cones, please. One pink, one chocolate." },
+      { "speaker": "sam", "text": "Oh no... only one cone left.", "mood": "worried" },
+      { "speaker": "leo", "text": "WHAT?!", "mood": "angry" }
+    ] },
+  { "id": 3, "light": "golden", "place": "park", "cast": ["mia", "leo"], "camera_hint": "pull out",
+    "stage": { "actors": [ { "id": "mia", "mood": "smug", "gestures": [[0, "hips"]] }, { "id": "leo", "mood": "sad" } ] },
+    "lines": [
+      { "speaker": "mia", "text": "Fine. We share it, okay?", "mood": "happy", "gesture": "reach" },
+      { "speaker": "leo", "text": "Best sister ever!", "mood": "laugh" }
+    ] }
+ ],
+ "audio": { "voice": { "engine": "your-tts", "voice_id": "demo" }, "music": [] }
+}

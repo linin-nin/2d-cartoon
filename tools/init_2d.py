@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Level 2 bootstrap: copy the simple 2D template into a Remotion project and register the composition.
 Usage: init_2d.py <project> <name> [--story story.json]
-Creates <project>/src/videos/<name>/{Short2D,Background,Character,Props,theme,types}.ts(x) + story.json + words.json, and (only if missing)
+Creates <project>/src/videos/<name>/{Short2D,Background,Character,Props,Bubble,theme,types}.ts(x) + story.json + words.json, and (only if missing)
 src/index.ts, src/Root.tsx, tsconfig.json. If src/Root.tsx exists it is left alone and the line to add is printed.
 Re-running refreshes story.json and words.json (from <project>/voice/words.json, for lip sync) only;
 it never overwrites template files you edited."""
@@ -11,7 +11,7 @@ P, name = sys.argv[1], sys.argv[2]
 story = sys.argv[sys.argv.index("--story") + 1] if "--story" in sys.argv else os.path.join(P, "story.json")
 S = json.load(open(story, encoding="utf-8")); cid = "".join(w.capitalize() for w in name.replace("-", "_").split("_")) + "Short"
 dst = os.path.join(P, "src", "videos", name); os.makedirs(dst, exist_ok=True)
-for f in ("Short2D.tsx", "Background.tsx", "Character.tsx", "Props.tsx", "theme.ts", "types.ts"):
+for f in ("Short2D.tsx", "Background.tsx", "Character.tsx", "Props.tsx", "Bubble.tsx", "theme.ts", "types.ts"):
     d = os.path.join(dst, f)
     if not os.path.exists(d): shutil.copy2(os.path.join(T, f), d)
 shutil.copy2(story, os.path.join(dst, "story.json"))
