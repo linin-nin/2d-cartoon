@@ -17,7 +17,7 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-map", "0:a:0", "-ac", 
 x = np.frombuffer(raw, np.float32).reshape(-1, 2); sr = 48000; dur = len(x) / sr
 if vs:
     vd = float(pr["format"]["duration"]); chk(abs(dur - vd) <= 1.5 / fps, f"A/V length: audio {dur:.3f}s vs container {vd:.3f}s (tol 1.5 frames)")
-    w, h_ = vs[0].get("width"), vs[0].get("height"); chk(h_ > w, f"vertical {w}x{h_}")
+    w, h_ = vs[0].get("width"), vs[0].get("height"); chk(abs(max(w, h_) / min(w, h_) - 16 / 9) < 0.02, f"{'9:16 vertical' if h_ > w else '16:9 landscape'} {w}x{h_}")
 e = run("ffmpeg", "-i", f, "-map", "0:a:0", "-af", "ebur128=peak=true", "-f", "null", "-").stderr; t = e[e.rfind("Summary:"):]
 I = float(re.search(r"I:\s+(-?[\d.]+) LUFS", t).group(1)); TP = float(re.search(r"Peak:\s+(-?[\d.]+) dBFS", t).group(1))
 chk(abs(I - tgt) <= 1.0, f"integrated {I:.1f} LUFS (target {tgt} +-1)"); chk(TP <= -1.0, f"true peak {TP:.1f} dBTP (<= -1.0)")

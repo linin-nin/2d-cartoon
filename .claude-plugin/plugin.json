@@ -1,6 +1,6 @@
 {
   "name": "cartoon-2d-short",
-  "version": "3.1.0",
-  "description": "Four-level pipeline for 55-70 s vertical cartoon story shorts in flat 2D (React/SVG + Remotion, no 3D), stick-kid art style: story, 2D scene, audio, render + QA.",
+  "version": "3.2.0",
+  "description": "Four-level pipeline for flat 2D cartoon stories in 9:16 portrait (55-70 s YouTube Shorts, TikTok, Reels) or 16:9 landscape (long-form YouTube) (React/SVG + Remotion, no 3D), stick-kid art style: story, 2D scene, audio, render + QA.",
   "license": "MIT"
 }

@@ -1,11 +1,11 @@
 ---
 name: cartoon-short
-description: Router for the cartoon-2d-short plugin. Use when the user wants a whole vertical 2D cartoon story short (flat SVG characters, Remotion, YouTube Shorts) or says "use the cartoon short skill". Picks the level(s) needed and hands off; for a single task use that level's skill directly.
+description: Router for the cartoon-2d-short plugin. Use when the user wants a whole 2D cartoon story video (flat SVG characters, Remotion) as a 9:16 YouTube Short / TikTok / Reel or a 16:9 long-form YouTube video or says "use the cartoon short skill". Picks the level(s) needed and hands off; for a single task use that level's skill directly.
 ---
 
 # Cartoon 2D short: router
 
-Four independent levels. Run only the level(s) the request needs, in order. Never load a later level's files early.
+Four independent levels. First pick the format with the user (`story.json` `meta.format`): **portrait** 9:16 for YouTube Shorts, TikTok and Reels (55-70 s); **landscape** 16:9 for long-form YouTube and storytelling (any length); or **both** cuts of one story. Default: portrait. Run only the level(s) the request needs, in order. Never load a later level's files early.
 
 | Level | Skill | Input -> output |
 |---|---|---|
@@ -28,5 +28,5 @@ Levels 2 and 3 may run in parallel once `story.json` has frame timings: they sha
 - Copy from PLUGIN/templates, never edit them. The scene is 2D only: do not add three.js, 3D models or post-processing.
 - Read only the files named by the level's skill. `templates/audio/cues.md` (50 KB, generated) is grep-only.
 - Save after every step. After the script is approved, "just do it".
-- Fixed user rules: no captions or labels in the video, English only, one steady voice tone, jokes are researched real facts, mix music +3 dB / SFX -6 dB / voice unchanged, final 2K vertical.
+- Fixed user rules: no captions or labels in the video (dialogue bubbles only when the user asks for them), English only, one steady voice tone, jokes are researched real facts, mix music +3 dB / SFX -6 dB / voice unchanged, final 2K (1440x2560 for 9:16, 2560x1440 for 16:9).
 - Story, characters and voice are always original.

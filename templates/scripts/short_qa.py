@@ -1,4 +1,4 @@
-# Frame-by-frame QA of a rendered vertical short (every frame at 30 fps): specs, loudness, per-frame luma / saturation /
+# Frame-by-frame QA of a rendered 9:16 short or 16:9 landscape video (every frame at 30 fps): specs, loudness, per-frame luma / saturation /
 # motion, black-white-frozen-pop detection (ignoring planned flashes and crossfades), per-shot colour stats and 2 s
 # contact sheets (60 frames each, frame numbers burned in for the reviewer only).
 # Usage: python scripts/short_qa.py <video.mp4> <outdir> [shots.json]
@@ -32,7 +32,8 @@ if au:
     e = run("ffmpeg", "-i", vid, "-map", "0:a:0", "-af", "silencedetect=n=-45dB:d=0.3", "-f", "null", "-").stderr
     R.append("SILENCES " + ("; ".join(l.split("] ")[-1] for l in e.splitlines() if "silence_" in l) or "none"))
 
-W, H = 180, 320
+portrait = int(v["height"]) > int(v["width"])
+W, H = (180, 320) if portrait else (320, 180)
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", vid, "-vf", f"scale={W}:{H}:flags=area", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
 F = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
 n = len(F)
@@ -65,12 +66,12 @@ for s in shots or [{"id": 0, "a": 0, "b": n}]:
     R.append(f"  shot {s['id']:>2} f{a}-{b - 1}: " + " / ".join(f"{np.median(stats[k][a:b]):.3f}" for k in ("mean", "std", "p2", "p98", "sat")))
 np.savez(os.path.join(out, "perframe.npz"), diff=diff, **stats)
 
-# 2 s contact sheets, 10 x 6 frames of 108x192 each
-cw, ch = 108, 192
+# 2 s contact sheets of 60 frames: portrait 10 x 6 tiles of 108x192, landscape 6 x 10 tiles of 192x108
+cw, ch, cols = (108, 192, 10) if portrait else (192, 108, 6)
 for k in range(0, n, 60):
-    S = Image.new("RGB", (cw * 10, ch * 6), "black"); d = ImageDraw.Draw(S)
+    S = Image.new("RGB", (cw * cols, ch * (60 // cols)), "black"); d = ImageDraw.Draw(S)
     for j in range(min(60, n - k)):
-        x, y = (j % 10) * cw, (j // 10) * ch
+        x, y = (j % cols) * cw, (j // cols) * ch
         S.paste(Image.fromarray(F[k + j]).resize((cw, ch)), (x, y))
         d.rectangle([x, y, x + 34, y + 12], fill="black"); d.text((x + 2, y + 1), str(k + j), fill="yellow")
     S.save(os.path.join(out, f"sheet_{k:04d}.jpg"), quality=85)
