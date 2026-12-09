@@ -13,7 +13,7 @@ ids, words, prev_b = set(), 0, None
 need(S["facts"] and all(f.get("source") for f in S["facts"]), "every fact needs a source")
 for sc in S["scenes"]:
     i = sc.get("id"); need(i not in ids, f"duplicate scene id {i}"); ids.add(i)
-    need(sc.get("light") in ("day", "golden"), f"scene {i}: light must be day|golden")
+    need(sc.get("light") in ("day", "golden", "night"), f"scene {i}: light must be day|golden|night")
     for cid in sc.get("cast", []): need(cid in chars, f"scene {i}: cast id {cid} is not in characters")
     need(len(sc.get("cast", [])) <= 3, f"scene {i}: cast has more than 3 characters")
     for ln in sc.get("lines", []):

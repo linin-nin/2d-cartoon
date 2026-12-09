@@ -96,3 +96,77 @@ export const Desk: React.FC<{ frame: number }> = ({ frame }) => (
     {[0, 1].map((i) => <path key={i} d={`M ${670 + i * 40} ${1240 - ((frame * 1.2 + i * 30) % 60)} q 12 -20 0 -40`} fill="none" stroke="#fff" strokeWidth={7} strokeLinecap="round" opacity={0.7} />)}
   </g>
 );
+
+// Cat in the house style (ink outline, flat colours). Origin = between its paws.
+// fat 0..1 rounds the belly; state: cute | happy | eat | meow | sad | neutral; face -1/1 = looks left/right.
+export const Cat: React.FC<{ x: number; y: number; frame: number; s?: number; fat?: number; state?: string; face?: number; color?: string }> = ({ x, y, frame, s = 1, fat = 0, state = "neutral", face = 0, color = "#f2a65a" }) => {
+  const t = frame + x * 0.37;
+  const sad = state === "sad", meow = state === "meow", eat = state === "eat", cute = state === "cute" || state === "happy";
+  const rx = 100 + fat * 95, ry = 78 + fat * 62, by = -ry - 8;
+  const breathe = 1 + Math.sin(t * 0.12) * (0.015 + fat * 0.02);
+  const hop = cute ? Math.max(0, Math.sin(t * 0.18)) * 8 : 0;
+  const headX = face * 26 + (eat ? face * 40 : 0), headY = eat ? by - ry * 0.35 + Math.abs(Math.sin(t * 0.5)) * 10 : by - ry - 44 + (sad ? 14 : 0) - (meow ? 8 + Math.sin(t * 0.6) * 4 : 0);
+  const tilt = sad ? -8 * (face || 1) : cute ? Math.sin(t * 0.09) * 8 : 0;
+  const tail = Math.sin(t * (meow ? 0.22 : 0.1)) * (sad ? 6 : 22);
+  const dark = "#d9863a", belly = "#fbe3c0";
+  const blink = (t % 97) < 4;
+  const earDrop = sad ? 28 : 0, earTw = Math.sin(t * 0.7) > 0.96 ? 8 : 0;
+  const ty = -ry * 0.9;
+  return (
+    <g transform={`translate(${x} ${y - hop}) scale(${s})`}>
+      <ellipse cx={0} cy={4 + hop / s} rx={rx * 1.05} ry={16} fill="rgba(60,40,30,.18)" />
+      {/* tail */}
+      <path d={`M ${-rx * 0.85} ${by + 20} Q ${-rx - 90} ${by - 10} ${-rx - 70 + tail} ${by - 120 - (sad ? -70 : 0)}`} fill="none" stroke={INK} strokeWidth={42} strokeLinecap="round" />
+      <path d={`M ${-rx * 0.85} ${by + 20} Q ${-rx - 90} ${by - 10} ${-rx - 70 + tail} ${by - 120 - (sad ? -70 : 0)}`} fill="none" stroke={color} strokeWidth={24} strokeLinecap="round" />
+      {/* body */}
+      <g transform={`translate(0 ${by}) scale(${1 / breathe} ${breathe}) translate(0 ${-by})`}>
+        <ellipse cx={0} cy={by} rx={rx} ry={ry} fill={color} {...ink} />
+        <ellipse cx={face * 14} cy={by + ry * 0.22} rx={rx * 0.62} ry={ry * 0.66} fill={belly} />
+        {[0.45, 0.75].map((k) => <path key={k} d={`M ${rx * k} ${by - ry * 0.55} q 14 18 0 34`} fill="none" stroke={dark} strokeWidth={10} strokeLinecap="round" />)}
+        {fat > 0.5 && <path d={`M ${-rx * 0.25} ${by + ry * 0.1} q 18 -12 34 0`} fill="none" stroke={dark} strokeWidth={6} strokeLinecap="round" opacity={0.6} />}
+      </g>
+      {/* front paws */}
+      {[-1, 1].map((k) => <ellipse key={k} cx={k * (34 + fat * 30)} cy={-12} rx={30} ry={18} fill={color} {...ink} />)}
+      {/* head */}
+      <g transform={`translate(${headX} ${headY}) rotate(${tilt})`}>
+        <path d={`M -70 ${-30 + earDrop} L ${-66 - earTw} ${-112 + earDrop * 1.4} L -22 -66 Z M 70 ${-30 + earDrop} L ${66 + earTw} ${-112 + earDrop * 1.4} L 22 -66 Z`} fill={color} {...ink} />
+        <path d={`M -58 ${-44 + earDrop} L -58 ${-88 + earDrop * 1.2} L -34 -64 Z M 58 ${-44 + earDrop} L 58 ${-88 + earDrop * 1.2} L 34 -64 Z`} fill="#f29a8a" />
+        <ellipse cx={0} cy={0} rx={86} ry={74} fill={color} {...ink} />
+        <path d="M -16 -70 l 6 26 M 0 -74 l 0 28 M 16 -70 l -6 26" stroke={dark} strokeWidth={8} strokeLinecap="round" />
+        <g transform={`translate(${face * 10} 0)`}>
+          {[-30, 30].map((dx) => blink || state === "happy"
+            ? <path key={dx} d={`M ${dx - 16} ${-2} Q ${dx} ${state === "happy" ? -18 : 6} ${dx + 16} ${-2}`} fill="none" {...ink} strokeWidth={7} />
+            : <g key={dx}>
+              <ellipse cx={dx} cy={-4} rx={cute ? 22 : 18} ry={cute ? 24 : 20} fill="#fff" {...ink} strokeWidth={7} />
+              <circle cx={dx + face * 5} cy={sad ? 4 : -2} r={cute ? 15 : 11} fill={INK} />
+              {cute && <circle cx={dx + face * 5 + 5} cy={-8} r={5} fill="#fff" />}
+            </g>)}
+          {sad && <path d="M -50 -24 L -16 -38 M 16 -38 L 50 -24" {...ink} strokeWidth={7} />}
+          <path d="M -9 16 L 9 16 L 0 26 Z" fill="#f06a8a" {...ink} strokeWidth={5} />
+          {meow
+            ? <path d={`M -22 32 Q 0 ${56 + Math.abs(Math.sin(t * 0.6)) * 18} 22 32 Z`} fill="#7a2a33" {...ink} strokeWidth={6} />
+            : eat
+              ? <ellipse cx={0} cy={36} rx={14} ry={4 + Math.abs(Math.sin(t * 0.5)) * 8} fill="#7a2a33" {...ink} strokeWidth={6} />
+              : <path d={sad ? "M -18 42 Q 0 30 18 42" : "M -20 30 Q -10 42 0 30 Q 10 42 20 30"} fill="none" {...ink} strokeWidth={6} />}
+          {[-1, 1].map((k) => <path key={k} d={`M ${k * 40} 22 L ${k * 108} 12 M ${k * 40} 32 L ${k * 106} 38`} {...ink} strokeWidth={4} />)}
+          {(cute || state === "happy") && <g fill="#f29a8a" opacity={0.5}><ellipse cx={-52} cy={20} rx={14} ry={8} /><ellipse cx={52} cy={20} rx={14} ry={8} /></g>}
+          {sad && (() => { const d = (t % 50) / 50; return <path transform={`translate(${-34} ${22 + d * 50})`} d="M 0 -14 Q 10 2 0 9 Q -10 2 0 -14 Z" fill="#9fd8e8" opacity={1 - d} {...ink} strokeWidth={4} />; })()}
+        </g>
+      </g>
+      {/* comic MEOW, popping out on each meow */}
+      {meow && (() => { const k = t % 34, sc = k < 6 ? 0.6 + k / 15 : 1; return k < 26 &&
+        <text x={face >= 0 ? 150 : -150} y={headY - 120} textAnchor="middle" transform={`rotate(${face >= 0 ? 10 : -10} ${face >= 0 ? 150 : -150} ${headY - 120}) translate(0 0)`}
+          fontFamily="Arial Rounded MT Bold, Arial, sans-serif" fontWeight={900} fontSize={64 * sc} fill="#fff" stroke={INK} strokeWidth={9} paintOrder="stroke" strokeLinejoin="round">MEOW!</text>; })()}
+      {eat && <g transform={`translate(${face * 150 + headX * 0.3} -16)`}>
+        <path d="M -80 -50 L 80 -50 L 60 0 L -60 0 Z" fill="#3f86c9" {...ink} />
+        {[-40, 0, 40].map((cx, i) => <circle key={i} cx={cx + (i - 1) * 2} cy={-58 + Math.sin(t * 0.5 + i) * 3} r={18} fill="#a0714f" {...ink} strokeWidth={5} />)}
+      </g>}
+    </g>
+  );
+};
+export const Bowl: React.FC<{ x: number; y: number; empty?: boolean }> = ({ x, y, empty }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path d="M -80 -50 L 80 -50 L 60 0 L -60 0 Z" fill="#3f86c9" {...ink} />
+    {!empty && [-40, 0, 40].map((cx) => <circle key={cx} cx={cx} cy={-58} r={18} fill="#a0714f" {...ink} strokeWidth={5} />)}
+  </g>
+);

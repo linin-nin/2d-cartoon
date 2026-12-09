@@ -1,5 +1,5 @@
 // Shape of story.json that the 2D template reads. Everything optional is safe to omit.
-export type Light = "day" | "golden";
+export type Light = "day" | "golden" | "night";
 export type Mood =
   | "happy" | "smug" | "sad" | "angry" | "jealous" | "stern" | "tired" | "neutral"
   | "surprised" | "excited" | "worried" | "laugh";
@@ -24,7 +24,13 @@ export interface Actor {
   gestures?: [number, Gesture][];    // [[absolute frame, gesture], ...]; "down" ends one
   hop_at?: number[];                 // little jumps (joy, surprise) at absolute frames
 }
-export interface Prop { name: string; f?: number; x?: number; y?: number; label?: string }
+export interface Prop {
+  name: string; f?: number; x?: number; y?: number; label?: string;
+  s?: number;                        // size
+  fat?: number; grow?: number;       // cat: belly 0..1, and the frame where it puffs up to `fat`
+  state?: string; states?: [number, string][]; // cat: cute | happy | eat | meow | sad | neutral (timed changes)
+  face?: number;                     // cat: -1 looks left, 1 right
+}
 export interface Stage { actors?: Actor[]; props?: (string | Prop)[]; zoom?: number; sign?: string }
 export interface Scene {
   id: number;

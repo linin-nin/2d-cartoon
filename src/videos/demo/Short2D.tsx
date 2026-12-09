@@ -7,7 +7,7 @@ import { Background, placeOf } from "./Background";
 import { ArmPose, Character, armPose, mixPose } from "./Character";
 import { Box, Bubble, BubbleReq, layoutBubbles } from "./Bubble";
 import { GROUND_Y, W, cameraAt, lookOf } from "./theme";
-import { Bag, Coin, Cone, Desk, GiftBox, Heart, IceCreamCart, MeatPlate, Sofa, Table, drop, pop } from "./Props";
+import { Bag, Bowl, Cat, Coin, Cone, Desk, GiftBox, Heart, IceCreamCart, MeatPlate, Sofa, Table, drop, pop } from "./Props";
 
 const S = story as unknown as Story;
 export const FPS = S.meta.fps ?? 30;
@@ -215,6 +215,13 @@ const SceneView: React.FC<{ sc: Timed; first: boolean }> = ({ sc, first }) => {
   const box = (x0: number, y0: number, x1: number, y1: number): Box => { const [a0, b0] = toScreen(x0, y0), [a1, b1] = toScreen(x1, y1); return { x0: a0, y0: b0, x1: a1, y1: b1 }; };
   if (P("cart")) obstacles.push(box(390, 570, 990, 1700));
   if (P("hearts")) { const h = at(P("hearts"), 860, 860); obstacles.push(box(h.x - 100, h.y - 260, h.x + 160, h.y + 40)); }
+  // cats (prop "cat"; several allowed): timed states, belly that puffs up at `grow`
+  const cats = props.filter((p) => p.name === "cat").map((p) => {
+    const st0 = p.states?.length ? moodAt(p.states as [number, Mood][], undefined, f) : (p.state ?? "neutral");
+    const fat = p.grow !== undefined ? (p.fat ?? 1) * (0.15 + 0.85 * pop(f, p.grow, 14)) : (p.fat ?? 0);
+    return { x: p.x ?? 760, y: p.y ?? GROUND_Y, s: p.s ?? 1, fat, state: st0 as string, face: p.face ?? (n ? Math.sign((xs[0] ?? W / 2) - (p.x ?? 760)) : 0) };
+  });
+  for (const c of cats) obstacles.push(box(c.x - 230 * c.s - c.fat * 100, c.y - (330 + c.fat * 130) * c.s - 140, c.x + 230 * c.s + c.fat * 100, c.y));
   const placed = layoutBubbles(reqs, obstacles);
 
   return (
@@ -223,6 +230,8 @@ const SceneView: React.FC<{ sc: Timed; first: boolean }> = ({ sc, first }) => {
         <Background light={sc.light} place={place} frame={local} sign={st.sign} />
         {(place === "living" || P("sofa")) && <Sofa />}
         {P("cart") && <IceCreamCart price={P("cart")?.label ?? "$2.50"} />}
+        {P("bowl") && (() => { const b = at(P("bowl"), 900, GROUND_Y - 10); return <Bowl x={b.x} y={b.y} empty={P("bowl")?.label === "empty"} />; })()}
+        {cats.map((c, i) => <Cat key={i} x={c.x} y={c.y} s={c.s} fat={c.fat} state={c.state} face={c.face} frame={f} />)}
         {cast.map((c) => (
           <Character key={c.a.id} id={c.a.id} look={c.look} x={c.x} y={GROUND_Y + c.slump} frame={f}
             mood={c.mood} talk={c.talk} gaze={c.gaze} arms={c.arms} lean={c.lean} tilt={c.tilt} nod={c.nod}
@@ -237,6 +246,7 @@ const SceneView: React.FC<{ sc: Timed; first: boolean }> = ({ sc, first }) => {
         {P("cones") && <><Cone x={leadX - 170 * leadS} y={GROUND_Y - 655 * leadS} c="#f6c1d0" r={-10} /><Cone x={leadX + 170 * leadS} y={GROUND_Y - 655 * leadS} c="#8b5a3a" r={10} /></>}
         {P("bags") && <><Bag x={230} y={1720} c="#e0434b" /><Bag x={860} y={1720} c="#3f86c9" /><Bag x={980} y={1720} c="#f7d046" /></>}
         {P("desk") && <Desk frame={local} />}
+        {sc.light === "night" && <rect width={W} height={1920} fill="#1a2350" opacity={0.22} />}
         {flash > 0 && <rect width={W} height={1920} fill="#fff" opacity={flash} />}
       </svg>
       {placed.length > 0 && (

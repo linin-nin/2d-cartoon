@@ -7,6 +7,7 @@ export const INK = "#3a2a2e", STROKE = 9;
 export const LIGHTS: Record<Light, { sky: string; cloud: string; ground: string; groundDark: string; wall: string }> = {
   day:    { sky: "#8fd2fa", cloud: "#ffffff", ground: "#e6d3a3", groundDark: "#d6c08b", wall: "" },
   golden: { sky: "#ffa463", cloud: "#ffd2b3", ground: "#d99a60", groundDark: "#c4854d", wall: "#f3c9a0" },
+  night:  { sky: "#2f3d6e", cloud: "#4a5888", ground: "#8f8270", groundDark: "#7d705f", wall: "#7f8db5" },
 };
 
 export type Hair = "tuft" | "short" | "cap" | "capBack" | "ponytail" | "bun" | "bald";

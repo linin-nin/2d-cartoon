@@ -2,3 +2,7 @@ node_modules/
 package-lock.json
 out/
 __pycache__/
+examples/*/voice/*.wav
+examples/*/voice/*.mp3
+examples/*/audio/
+examples/*/.cache/

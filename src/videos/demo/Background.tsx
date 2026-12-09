@@ -23,6 +23,11 @@ const Sky: React.FC<{ light: Light; frame: number; y1?: number }> = ({ light, fr
   const drift = (k: number, sp: number) => ((k + frame * sp) % (W + 500)) - 250;
   return <g>
     <rect width={W} height={y1} fill={L.sky} />
+    {light === "night" && <g>
+      <circle cx={820} cy={230} r={70} fill="#fdf0c6" {...ink} /><circle cx={850} cy={210} r={62} fill={L.sky} />
+      {[[120, 140], [300, 260], [480, 120], [650, 330], [960, 420], [220, 480], [560, 520]].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={6 + (i % 2) * 3} fill="#fdf0c6" opacity={0.5 + 0.5 * Math.abs(Math.sin(frame * 0.08 + i))} />))}
+    </g>}
     <Cloud x={drift(80, 0.25)} y={190} s={1} c={L.cloud} />
     <Cloud x={drift(700, 0.18)} y={120} s={1.2} c={L.cloud} />
   </g>;
@@ -51,7 +56,7 @@ const Window: React.FC<{ x: number; y: number; w: number; h: number; light: Ligh
 );
 const Room: React.FC<{ wall: string; floor: string; light: Light }> = ({ wall, floor, light }) => (
   <g>
-    <rect width={W} height={HORIZON} fill={light === "golden" ? "#f3c9a0" : wall} />
+    <rect width={W} height={HORIZON} fill={LIGHTS[light].wall || wall} />
     <rect y={HORIZON - 40} width={W} height={40} fill="#b98b62" {...ink} />
     <rect y={HORIZON} width={W} height={H - HORIZON} fill={floor} />
     {[...Array(6)].map((_, i) => <path key={i} d={`M ${i * 200 - 40} ${H} L ${i * 220 + 40} ${HORIZON}`} stroke="#000" strokeOpacity={0.06} strokeWidth={8} />)}
@@ -65,7 +70,7 @@ export const Background: React.FC<{ light: Light; place: Place; frame: number; s
     return <g>
       <Sky light={light} frame={frame} />
       {place === "street"
-        ? <Shop wall={light === "golden" ? "#f6c29a" : "#fbe3c0"} sign={sign === "pizza" ? <g>
+        ? <Shop wall={light === "golden" ? "#f6c29a" : light === "night" ? "#b8b0c8" : "#fbe3c0"} sign={sign === "pizza" ? <g>
             <circle r={150} fill="#f2b84b" {...ink} /><circle r={120} fill="#f9d77a" {...ink} strokeWidth={5} />
             {[[-50, -50], [40, -70], [-70, 30], [20, 10], [60, 60], [-10, 80]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={20} fill="#d9403b" />)}
           </g> : sign === "none" ? null : <g>
