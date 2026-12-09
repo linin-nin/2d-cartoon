@@ -3,6 +3,8 @@
   "id": "bridge",
   "title": "The Bridge That Fell for a Song",
   "fps": 30,
+  "format": "portrait",
+  "bubbles": false,
   "width": 1080,
   "height": 1920,
   "target_sec": 67

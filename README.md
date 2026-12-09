@@ -1,6 +1,6 @@
 # cartoon-2d-short (plugin v3)
 
-Vertical 55-70 s cartoon story shorts for YouTube Shorts, now **flat 2D**: React/SVG drawn inside Remotion. All 3D generation (three.js, react-three-fiber, post-processing, Kenney 3D models, toon/ink/lens/grade shaders, look-match research) has been removed.
+Cartoon stories in **two aspect ratios** from one `story.json`: **9:16 portrait** (55-70 s YouTube Shorts, TikTok, Instagram Reels) and **16:9 landscape** (long-form YouTube, storytelling), in **flat 2D**: React/SVG drawn inside Remotion. All 3D generation (three.js, react-three-fiber, post-processing, Kenney 3D models, toon/ink/lens/grade shaders, look-match research) has been removed.
 
 | Level | Skill | Reads | Writes |
 |---|---|---|---|
@@ -12,7 +12,17 @@ Vertical 55-70 s cartoon story shorts for YouTube Shorts, now **flat 2D**: React
 `cartoon-short` is a thin router. Needs Node, `npm i` (remotion + react only), Python 3, ffmpeg, numpy/scipy.
 
 ## The 2D scene (stick-kid style)
-`python tools/init_2d.py <project> <name>` copies `templates/scene2d/` (6 small files) and registers the composition. From `story.json` alone it draws stick-kid characters (big round heads, eyebrows and moods, one-piece shirts whose sleeves follow the arms, smooth arm raises, lip sync from `voice/words.json`), indoor and outdoor places picked from the `place` text (bedroom, living room, dining, office, street shop, park, river, field), day or golden light, a slow camera from `camera_hint`, and 6-frame crossfades. Character drawings come from the `look` keywords (kid, cap, ponytail, glasses, "yellow striped T-shirt"...) or an explicit `style`. Optional `scene.stage` adds per-actor moods, positions, arm raises, shakes and props timed to SFX frames. See `skills/short-scene/SKILL.md`.
+`python tools/init_2d.py <project> <name>` copies `templates/scene2d/` (7 small files) and registers a 9:16 and a 16:9 composition. From `story.json` alone it draws stick-kid characters (big round heads, eyebrows and moods, one-piece shirts whose sleeves follow the arms, smooth arm raises, lip sync from `voice/words.json`), indoor and outdoor places picked from the `place` text (bedroom, living room, dining, office, street shop, park, river, field), day or golden light, a slow camera from `camera_hint`, and 6-frame crossfades. Character drawings come from the `look` keywords (kid, cap, ponytail, glasses, "yellow striped T-shirt"...) or an explicit `style`. Optional `scene.stage` adds per-actor moods, positions, arm raises, shakes and props timed to SFX frames. See `skills/short-scene/SKILL.md`.
+
+## Aspect ratios (v3.2)
+Set `meta.format` in `story.json`: `"portrait"` (9:16, default), `"landscape"` (16:9) or `"both"`. `init_2d.py` always registers both compositions, so either cut can be rendered from the same story:
+
+| Composition | Format | Size (x 4/3 at render) | For |
+|---|---|---|---|
+| `<Name>Short` | 9:16 portrait | 1080x1920 (1440x2560) | YouTube Shorts, TikTok, Reels |
+| `<Name>Landscape` | 16:9 landscape | 1920x1080 (2560x1440) | long-form YouTube, storytelling |
+
+Nothing is stretched or cropped: drawings live in fixed world units and only the frame changes (`LAYOUTS` in `theme.ts`). The 16:9 frame keeps the same floor, horizon and character size and widens the set (extra shops, trees, windows, shelves), spreads the cast further apart (up to 5 actors), redraws tables, sofas and desks to span the cast, scales the camera pan to the frame, and caps every zoom so no character, raised arm or dialogue bubble leaves the safe area. Optional dialogue bubbles (`meta.bubbles` / `stage.bubbles`) are sized per format and kept on screen. Per-format staging: `stage.landscape` / `stage.portrait`. `story_validate.py`, `export_shorts.sh`, `audio_qa.py` and `short_qa.py` check each format by its own rules.
 
 ## What changed in v3.1
 - Scene template redrawn in the stick-kid style (replaces the bean characters); new `Props.tsx`, indoor places, moods, `stage` staging, `style.base` look inheritance, lip sync from word times.
